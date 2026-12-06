@@ -30,7 +30,6 @@ This project explores how users engage with a mobile and web app: sessions, usag
 | Data analysis | Pandas, NumPy, Matplotlib |
 | Machine learning | Scikit-learn (StandardScaler, K-Means, Agglomerative Clustering, PCA) |
 | Dashboard | Microsoft Power BI |
-| Tools | Git, GitHub |
 
 ## Project Structure
 
@@ -153,5 +152,4 @@ The Power BI dashboard has a device-type filter (Android, iOS, Web) that control
 ## Author
 
 **Makesh P**
-
-[LinkedIn](https://www.linkedin.com/in/your-profile) | [GitHub](https://github.com/your-username)
+[LinkedIn](https://www.linkedin.com/in/makesh-p-54759b2a9?utm_source=share_via&utm_content=profile&utm_medium=member_android) | [GitHub](https://github.com/Makesh-P)
