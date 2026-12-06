@@ -1,7 +1,14 @@
-# STEP 1: DATA COLLECTION 
 import pandas as pd
 import numpy as np
-df = pd.read_csv(r"C:\Data science and gen AI\Practice\project_4\app_user_behavior_dataset.csv") # Change the path
+import time
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans, AgglomerativeClustering
+from sklearn.metrics import silhouette_score, davies_bouldin_score, calinski_harabasz_score
+from sklearn.decomposition import PCA
+
+# STEP 1: DATA COLLECTION 
+df = pd.read_csv(r"C:\Data science and gen AI\Practice\project_4\app_user_behavior_dataset.csv")
 print(df.head())
 
 # STEP 2: DATA UNDERSTANDING 
@@ -28,7 +35,6 @@ print(df_1.duplicated().sum()) # 0
 print(df_1["user_id"].duplicated().sum()) # 0
 
 # STEPS 4 & 5: FEATURE SELECTION AND DATA SCALING
-from sklearn.preprocessing import StandardScaler
 id_col     = ["user_id"]
 score_cols = ["engagement_score", "churn_risk_score"]
 feature_cols = [c for c in num_col if c not in id_col + score_cols]
@@ -37,9 +43,6 @@ X_scaled = StandardScaler().fit_transform(X)
 print(X_scaled.shape) # (50000, 17)
 
 # STEP 6: CLUSTERING MODEL SELECTION (K-Means vs Agglomerative)
-import time
-from sklearn.cluster import KMeans, AgglomerativeClustering
-from sklearn.metrics import silhouette_score, davies_bouldin_score, calinski_harabasz_score
 rng = np.random.RandomState(42)
 sample_idx = rng.choice(len(X_scaled), size=8000, replace=False)
 X_sample = X_scaled[sample_idx]
@@ -68,7 +71,6 @@ results = pd.DataFrame(rows, columns=["model", "k", "silhouette",
 print(results.round(3))
 
 # STEP 7: OPTIMAL CLUSTER IDENTIFICATION (comparison plots and K-Means elbow curve)
-import matplotlib.pyplot as plt
 fig, ax = plt.subplots(1, 4, figsize=(20, 4))
 for m, g in results.groupby("model"):
     ax[0].plot(g.k, g.silhouette, marker="o", label=m)
@@ -83,7 +85,6 @@ for a, t in zip(ax, ["Silhouette", "Davies-Bouldin",
 ax[0].legend();plt.suptitle("Model comparison: K-Means vs Agglomerative");plt.tight_layout(); plt.show()
 
 # STEP 8: CLUSTER ASSIGNMENT (K-Means with k=4 and PCA plot)
-from sklearn.decomposition import PCA
 final_km = KMeans(n_clusters=4, n_init=10, random_state=42)
 df_1["cluster"] = final_km.fit_predict(X_scaled)
 print(df_1["cluster"].value_counts().sort_index())
@@ -97,7 +98,6 @@ plt.xlabel("PC1"); plt.ylabel("PC2"); plt.title("K-Means clusters (k=4) in PCA s
 plt.show()
 
 # STEP 9: CLUSTER-LEVEL IDENTIFICATION AND PROFILING
-
 order = ["High Engagement", "Moderate Engagement", "Occasional", "Low Engagement / At-Risk"]
 cols = ["sessions_per_week", "avg_session_duration_min", "daily_active_minutes",
         "feature_clicks_per_session", "notifications_opened_per_week", "days_since_last_login"]
