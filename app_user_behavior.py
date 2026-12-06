@@ -1,7 +1,7 @@
 # STEP 1: DATA COLLECTION 
 import pandas as pd
 import numpy as np
-df = pd.read_csv(r"C:\Data science and gen AI\Practice\project_4\app_user_behavior_dataset.csv")
+df = pd.read_csv(r"C:\Data science and gen AI\Practice\project_4\app_user_behavior_dataset.csv") # Change the path
 print(df.head())
 
 # STEP 2: DATA UNDERSTANDING 
