@@ -147,7 +147,6 @@ The Power BI dashboard has a device-type filter (Android, iOS, Web) that control
 - **Low Engagement / At-Risk:** fix crash issues first, then run a retention offer and win-back campaign.
 - **Product:** stabilise the app and encourage users to move from version 1.x to 2.x.
 - **Marketing:** prioritise India and the USA and the Organic and Google Ads channels, and test the smaller Email Campaign channel.
-- **Data:** collect richer behavioural data to improve segment separation, and add revenue data to measure value per segment.
 
 ## Author
 
